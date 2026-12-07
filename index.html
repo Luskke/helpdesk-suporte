@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helpdesk — Chamados de Suporte Técnico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>🛠️ Helpdesk — Suporte Técnico</h1>
+    <p>Abertura e acompanhamento de chamados</p>
+  </header>
+
+  <main class="container">
+    <!-- Estatísticas -->
+    <section class="cards">
+      <div class="card"><span class="numero" id="totalChamados">0</span><span class="rotulo">Total de chamados</span></div>
+      <div class="card laranja"><span class="numero" id="totalAbertos">0</span><span class="rotulo">Abertos</span></div>
+      <div class="card azul"><span class="numero" id="totalAtendimento">0</span><span class="rotulo">Em atendimento</span></div>
+      <div class="card verde"><span class="numero" id="totalResolvidos">0</span><span class="rotulo">Resolvidos</span></div>
+      <div class="card vermelho"><span class="numero" id="totalUrgentes">0</span><span class="rotulo">Urgentes abertos</span></div>
+    </section>
+
+    <div class="grade">
+      <!-- Abrir chamado -->
+      <section class="painel">
+        <h2>Abrir chamado</h2>
+        <form id="formChamado">
+          <label>Título
+            <input type="text" id="titulo" placeholder="Ex.: Computador não liga" required>
+          </label>
+          <label>Quem solicitou
+            <input type="text" id="solicitante" placeholder="Nome da pessoa ou setor" required>
+          </label>
+          <label>Categoria
+            <select id="categoria">
+              <option>Hardware</option>
+              <option>Software</option>
+              <option>Rede e internet</option>
+              <option>Impressora</option>
+              <option>E-mail e contas</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Prioridade
+            <select id="prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+              <option value="urgente">Urgente</option>
+            </select>
+          </label>
+          <label>Descrição
+            <textarea id="descricao" rows="4" placeholder="Descreva o problema com o máximo de detalhes..." required></textarea>
+          </label>
+          <button type="submit" class="btn">Abrir chamado</button>
+        </form>
+      </section>
+
+      <!-- Lista de chamados -->
+      <section class="painel">
+        <h2>Chamados</h2>
+        <div class="filtros">
+          <select id="filtroStatus">
+            <option value="todos">Todos os status</option>
+            <option value="aberto">Aberto</option>
+            <option value="em_atendimento">Em atendimento</option>
+            <option value="resolvido">Resolvido</option>
+          </select>
+          <select id="filtroCategoria">
+            <option value="todas">Todas as categorias</option>
+            <option>Hardware</option>
+            <option>Software</option>
+            <option>Rede e internet</option>
+            <option>Impressora</option>
+            <option>E-mail e contas</option>
+            <option>Outro</option>
+          </select>
+          <input type="search" id="busca" placeholder="Buscar por título ou solicitante...">
+        </div>
+        <div id="listaChamados"></div>
+        <p class="vazio" id="semChamados" hidden>Nenhum chamado encontrado com esses filtros.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>Dados salvos no navegador (localStorage). Para recomeçar, limpe os dados do site.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
